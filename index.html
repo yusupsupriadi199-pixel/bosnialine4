@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LKPKom BOSNIALine - Lembaga Kursus Komputer Terpercaya. Belajar, Berkembang, Berprestasi. Program: Office, Desain Grafis, Web Development, Jaringan, dan lainnya." />
+  <title>LKPKom BOSNIALine | Lembaga Kursus Komputer Terpercaya</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['attribute', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6C63FF',
+            secondary: '#3B82F6',
+            accent: '#F59E0B',
+            darkbg: '#0F0F1A',
+            darkcard: '#1A1A2E',
+          },
+          fontFamily: { poppins: ['Poppins', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    [data-theme="dark"] body { background: #0F0F1A; color: #E2E8F0; }
+    [data-theme="light"] body { background: #F8F7FF; color: #1F2937; }
+  </style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">⚡ LKPKom BOSNIALine</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-top:1rem;font-family:Poppins,sans-serif;">Memuat pengalaman terbaik...</p>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast"></div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close"><i class="fas fa-times"></i></button>
+  <div id="lightbox-img"></div>
+</div>
+
+<!-- WhatsApp Float -->
+<a id="wa-float" href="https://wa.me/6281234567890?text=Halo%20DigiSkill%20Center,%20saya%20ingin%20informasi%20kursus" target="_blank" rel="noopener" title="Chat WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Back to Top -->
+<button id="back-to-top" title="Kembali ke atas">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-[70px]">
+
+    <!-- Logo -->
+    <a href="#beranda" class="nav-logo flex items-center gap-2">
+      <span style="background:linear-gradient(135deg,#6C63FF,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.5rem;font-weight:800;">⚡ LKPKom </span>
+      <span style="color:var(--accent);font-weight:700;font-size:1.3rem;">BOSNIALine</span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden-mobile hidden md:flex items-center gap-1">
+      <a href="#beranda" class="nav-link">Beranda</a>
+      <a href="#tentang" class="nav-link">Tentang</a>
+      <a href="#program" class="nav-link">Program</a>
+      <a href="#jadwal" class="nav-link">Jadwal</a>
+      <a href="#instruktur" class="nav-link">Instruktur</a>
+      <a href="#fasilitas" class="nav-link">Fasilitas</a>
+      <a href="#galeri" class="nav-link">Galeri</a>
+      <a href="#testimoni" class="nav-link">Testimoni</a>
+      <a href="#kontak" class="nav-link">Kontak</a>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" class="theme-toggle" title="Toggle tema">
+        <i id="theme-icon" class="fas fa-sun"></i>
+      </button>
+      <a href="#daftar" class="btn-primary hidden md:inline-flex" style="padding:0.55rem 1.25rem;font-size:0.85rem;">
+        <i class="fas fa-user-plus"></i> Daftar
+      </a>
+      <!-- Hamburger -->
+      <div id="hamburger" class="hamburger md:hidden">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a href="#beranda">🏠 Beranda</a>
+  <a href="#tentang">ℹ️ Tentang Kami</a>
+  <a href="#program">📚 Program Kursus</a>
+  <a href="#jadwal">🗓️ Jadwal</a>
+  <a href="#instruktur">👨‍🏫 Instruktur</a>
+  <a href="#fasilitas">🏫 Fasilitas</a>
+  <a href="#galeri">🖼️ Galeri</a>
+  <a href="#testimoni">⭐ Testimoni</a>
+  <a href="#berita">📰 Berita</a>
+  <a href="#faq">❓ FAQ</a>
+  <a href="#kontak">📍 Kontak</a>
+  <a href="#daftar" style="background:linear-gradient(135deg,#6C63FF,#3B82F6);color:white;text-align:center;margin-top:0.5rem;font-weight:600;">🚀 Daftar Sekarang</a>
+</div>
+
+<!-- ===================== HERO / BERANDA ===================== -->
+<section id="beranda">
+  <canvas id="particles-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+  <div class="hero-bg-gradient"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 pt-24 pb-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center min-h-[85vh]">
+
+      <!-- Hero Content -->
+      <div class="text-center lg:text-left" data-aos="fade-right">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+          style="background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);">
+          <span style="width:8px;height:8px;background:#10B981;border-radius:50%;display:inline-block;animation:pulse 1.5s ease-in-out infinite;"></span>
+          <span style="color:#a5b4fc;font-size:0.8rem;font-weight:600;letter-spacing:1px;">TERDAFTAR DIKNAS ✓</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-white font-black mb-4 leading-tight" style="font-size:clamp(2rem,5vw,3.5rem);">
+          <span id="typing-text" class="gradient-text">Wujudkan Karir Digital Impianmu</span>
+          <span class="typing-cursor"></span>
+        </h1>
+
+        <p class="mb-8 leading-relaxed" style="color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:540px;">
+          LKPKom BOSNIALine Lembaga Pusat Pendidikan kursus & Pelatihan komputer terpercaya sejak 2015 sampai dengan sekarang. Kuasai skill digital terkini dengan instruktur berpengalaman dan kurikulum industri.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 justify-center lg:justify-start mb-12">
+          <a href="#daftar" class="btn-primary" style="font-size:1rem;padding:1rem 2rem;">
+            <i class="fas fa-rocket"></i> Daftar Sekarang
+          </a>
+          <a href="#program" class="btn-outline" style="color:white;border-color:rgba(255,255,255,0.3);">
+            <i class="fas fa-graduation-cap"></i> Lihat Program
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="1100" data-suffix="+">0</div>
+            <div class="stat-label">Alumni</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="5" data-suffix="+">0</div>
+            <div class="stat-label">Program</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="12" data-suffix="+">0</div>
+            <div class="stat-label">Tahun</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="95" data-suffix="%">0</div>
+            <div class="stat-label">Lulus</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hidden lg:flex justify-center items-center" data-aos="fade-left" data-aos-delay="200">
+        <div class="relative" style="width:400px;height:400px;">
+          <!-- Main Circle -->
+          <div class="absolute inset-0 rounded-full" style="background:radial-gradient(circle,rgba(108,99,255,0.3) 0%,transparent 70%);animation:pulse 3s ease-in-out infinite;"></div>
+
+          <!-- Center Icon -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="glass-card text-center" style="padding:2.5rem;border-radius:50%;width:220px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <span style="font-size:4rem;">💻</span>
+              <p style="color:white;font-weight:700;font-size:0.9rem;margin-top:0.5rem;">LKPKom BOSNIALine</p>
+            </div>
+          </div>
+
+          <!-- Orbiting Icons -->
+          <div class="absolute" style="top:5%;left:50%;transform:translateX(-50%);animation:float 3s ease-in-out infinite 0s;">
+            <div class="glass-card" style="padding:0.75rem;border-radius:14px;font-size:1.5rem;">🎨</div>
+          </div>
+          <div class="absolute" style="top:30%;right:0;animation:float 3s ease-in-out infinite 0.5s;">
+            <div class="glass-card" style="padding:0.75rem;border-radius:14px;font-size:1.5rem;">🌐</div>
+          </div>
+          <div class="absolute" style="bottom:10%;right:10%;animation:float 3s ease-in-out infinite 1s;">
+            <div class="glass-card" style="padding:0.75rem;border-radius:14px;font-size:1.5rem;">📊</div>
+          </div>
+          <div class="absolute" style="bottom:20%;left:0;animation:float 3s ease-in-out infinite 1.5s;">
+            <div class="glass-card" style="padding:0.75rem;border-radius:14px;font-size:1.5rem;">🔧</div>
+          </div>
+          <div class="absolute" style="top:25%;left:0;animation:float 3s ease-in-out infinite 2s;">
+            <div class="glass-card" style="padding:0.75rem;border-radius:14px;font-size:1.5rem;">📱</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TENTANG KAMI ===================== -->
+<section id="tentang" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Visual Side -->
+      <div class="relative" data-aos="fade-right">
+        <div class="rounded-3xl overflow-hidden" style="background:linear-gradient(135deg,#6C63FF,#3B82F6,#1e40af);min-height:400px;display:flex;align-items:center;justify-content:center;">
+          <div class="text-center text-white p-8">
+            <div style="font-size:6rem;margin-bottom:1rem;">🏫</div>
+            <h3 style="font-size:1.8rem;font-weight:800;">LKPKom BOSNIALine</h3>
+            <p style="opacity:0.8;margin-top:0.5rem;">Pusat Kursus Komputer Terpercaya</p>
+            <div class="mt-6 grid grid-cols-3 gap-4">
+              <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:0.75rem;">
+                <div style="font-size:1.5rem;font-weight:800;">15+</div>
+                <div style="font-size:0.7rem;opacity:0.8;">Tahun Berdiri</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:0.75rem;">
+                <div style="font-size:1.5rem;font-weight:800;">1100+</div>
+                <div style="font-size:0.7rem;opacity:0.8;">Alumni</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:0.75rem;">
+                <div style="font-size:1.5rem;font-weight:800;">5+</div>
+                <div style="font-size:0.7rem;opacity:0.8;">Program</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating Badge -->
+        <div class="about-badge" style="bottom:-1rem;right:2rem;font-size:0.85rem;">
+          <i class="fas fa-certificate"></i> Terdaftar Baik — Ber Izin Diknas 2015
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div data-aos="fade-left" data-aos-delay="150">
+        <div class="section-badge">Tentang Kami</div>
+        <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem;">Mencetak <span class="gradient-text">Talenta Digital</span> Sejak 2015</h2>
+
+        <p style="opacity:0.75;line-height:1.8;margin-bottom:1.5rem;">
+          LKPKom BOSNIALine adalah lembaga pendidikan non-formal yang berfokus pada pelatihan teknologi komputer dan digital skill. Didirikan pada tahun 2015, kami telah membantu lebih dari 1100 peserta meningkatkan kompetensi dan meraih karir impian mereka baik dunia kerja dan membuaka usaha mandiri di bidang teknolgi.
+        </p>
+
+        <p style="opacity:0.75;line-height:1.8;margin-bottom:2rem;">
+          Dengan kurikulum yang terus diperbarui mengikuti perkembangan industri, metode pembelajaran interaktif, dan instruktur bersertifikasi internasional, kami berkomitmen memberikan pendidikan digital berkualitas tinggi yang terjangkau.
+        </p>
+
+        <!-- Visi Misi -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="glass-card" style="padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🎯</div>
+            <h4 style="font-weight:700;margin-bottom:0.5rem;">Visi</h4>
+            <p style="font-size:0.85rem;opacity:0.7;line-height:1.6;">Menjadi lembaga kursus komputer terkemuka yang melahirkan talenta digital unggul dan berdaya saing global.</p>
+          </div>
+          <div class="glass-card" style="padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🚀</div>
+            <h4 style="font-weight:700;margin-bottom:0.5rem;">Misi</h4>
+            <p style="font-size:0.85rem;opacity:0.7;line-height:1.6;">Menyediakan pelatihan berkualitas, kurikulum industri, dan lingkungan belajar yang mendukung perkembangan setiap peserta.</p>
+          </div>
+        </div>
+
+        <!-- Legalitas -->
+        <div style="background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="background:linear-gradient(135deg,#6C63FF,#3B82F6);border-radius:12px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;flex-shrink:0;">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;opacity:0.6;margin-bottom:0.15rem;">Legalitas Terdaftar</div>
+            <div style="font-weight:700;font-size:0.9rem;">No. Izin Diknas: 421/219/00004/DPMPTSP/DISDIK/2015</div>
+            <div style="font-weight:700;font-size:0.9rem;">NPSN : K99972019</div>
+            <div style="font-size:0.78rem;opacity:0.6;">Kementerian Pendidikan dan Kebudayaan RI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAM KURSUS ===================== -->
+<section id="program">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Program Unggulan</div>
+      <h2 class="section-title">Pilih <span class="gradient-text">Program Kursus</span> Terbaik</h2>
+      <p class="section-subtitle">Ratusan peserta telah membuktikan kualitas program kami. Tersedia untuk pemula hingga profesional baik untuk masuk PTN. Melamar kerja dan Membuka usaha mandiri</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" data-aos="fade-up" data-aos-delay="100">
+      <button class="filter-tab active" data-filter="all">Semua</button>
+      <button class="filter-tab" data-filter="teknologi">💻 Teknologi</button>
+      <button class="filter-tab" data-filter="desain">🎨 Desain</button>
+      <button class="filter-tab" data-filter="bisnis">📊 Bisnis</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Microsoft Office -->
+      <div class="program-card reveal" data-category="teknologi" data-aos="fade-up" data-aos-delay="0">
+        <div class="program-badge">Populer</div>
+        <span class="program-icon">📋</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Microsoft Office</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Word, Excel, PowerPoint, Access. Kuasai produktivitas kantor level profesional.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 30 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 1200.000 Bisa di Cicil Perminggu Rp.15.000</span>
+        </div>
+      </div>
+
+      <!-- Admin Perkantoran -->
+      <div class="program-card reveal" data-category="bisnis" data-aos="fade-up" data-aos-delay="50">
+        <span class="program-icon">🗂️</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Admin Perkantoran</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Manajemen dokumen, korespondensi, kearsipan, dan administrasi modern.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 40 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 1400.000 Bisa di Cicil Perminggu Rp.15.000</span>
+        </div>
+      </div>
+
+      <!-- Desain Grafis -->
+      <div class="program-card reveal" data-category="desain" data-aos="fade-up" data-aos-delay="100">
+        <div class="program-badge">Populer</div>
+        <span class="program-icon">🎨</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Desain Grafis</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Adobe Photoshop, Illustrator, CorelDraw & Canva. Dari logo hingga poster profesional.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 50 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 1600.000 Bisa di Cicil Perminggu Rp.15.000</span>
+        </div>
+      </div>
+
+      <!-- Pemrograman -->
+      <div class="program-card reveal" data-category="teknologi" data-aos="fade-up" data-aos-delay="150">
+        <span class="program-icon">👨‍💻</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Pemrograman Dasar</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Python, Java, C++ untuk pemula. Logika pemrograman dan pemecahan masalah.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 80 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 2500.000 Bisa di Cicil Perminggu Rp.50.000</span>
+        </div>
+      </div>
+
+      <!-- Web Development -->
+      <div class="program-card reveal" data-category="teknologi" data-aos="fade-up" data-aos-delay="0">
+        <div class="program-badge">Populer</div>
+        <span class="program-icon">🌐</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Web Development</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">HTML, CSS, JavaScript, React & Laravel. Bangun website profesional dari nol.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 80 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 4500.000 Bisa di Cicil Perminggu Rp.50.000</span>
+        </div>
+      </div>
+
+      <!-- TKJ -->
+      <div class="program-card reveal" data-category="teknologi" data-aos="fade-up" data-aos-delay="50">
+        <span class="program-icon">🔧</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Teknik Komputer & Jaringan</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Instalasi, perawatan hardware, jaringan LAN/WAN, dan troubleshooting.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 70 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 1400.000 Bisa di Cicil Perminggu Rp.15.000</span>
+        </div>
+      </div>
+
+      <!-- Digital Marketing -->
+      <div class="program-card reveal" data-category="bisnis" data-aos="fade-up" data-aos-delay="100">
+        <div class="program-badge">Trending</div>
+        <span class="program-icon">📱</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Digital Marketing</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">SEO, Google Ads, Social Media Marketing, Content Strategy & E-commerce.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <span style="opacity:0.6;"><i class="fas fa-clock"></i> 45 Jam</span>
+          <span style="color:#10B981;font-weight:600;"><i class="fas fa-tag"></i> Rp 1400.000 Bisa di Cicil Perminggu Rp.15.000</span>
+        </div>
+      </div>
+
+      <!-- Kursus Lainnya -->
+      <div class="program-card reveal" data-category="teknologi" data-aos="fade-up" data-aos-delay="150"
+        style="background:linear-gradient(135deg,rgba(108,99,255,0.1),rgba(59,130,246,0.1));border-style:dashed;">
+        <span class="program-icon">✨</span>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Program Lainnya</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">Video Editing, Animasi, AutoCAD, Akuntansi Komputer, & program khusus sesuai kebutuhan.</p>
+        <div style="padding-top:0.75rem;border-top:1px solid var(--border);">
+          <a href="#kontak" style="color:var(--primary);font-size:0.82rem;font-weight:600;text-decoration:none;">Hubungi Kami →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JADWAL PELATIHAN ===================== -->
+<section id="jadwal" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Jadwal Kelas Reguler Tingkat SD-SMP-SMA-SMK Mulai Umur 11 s/d 16 Tahun</div>
+      <h2 class="section-title">Jadwal <span class="gradient-text">Kursus / Les Komputer 2026</span></h2>
+      <p class="section-subtitle">Kelas tersedia di pagi, siang, dan malam. Pilih sesuai waktu luang Anda.</p>
+    </div>
+
+    <div class="glass-card overflow-x-auto" data-aos="fade-up" data-aos-delay="100" style="padding:0;">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th><i class="fas fa-book"></i> Program</th>
+            <th><i class="fas fa-clock"></i> Durasi</th>
+            <th><i class="fas fa-sun"></i> Pagi</th>
+            <th><i class="fas fa-cloud-sun"></i> Siang</th>
+            <th><i class="fas fa-moon"></i> Malam</th>
+            <th><i class="fas fa-calendar"></i> Mulai</th>
+            <th><i class="fas fa-check"></i> Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:600;">📋 Microsoft Office</span></td>
+            <td>2 Jam / 1 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00 dan 10:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Juli 2026</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🎨 Desain Grafis</span></td>
+            <td>50 Jam / 5 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 09:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>7 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🌐 Web Development</span></td>
+            <td>80 Jam / 8 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:00</td>
+            <td>8 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">👨‍💻 Pemrograman Dasar</span></td>
+            <td>60 Jam / 6 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 14:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>10 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🔧 Teknik Jaringan</span></td>
+            <td>70 Jam / 7 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:30</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:30</td>
+            <td>12 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">📱 Digital Marketing</span></td>
+            <td>45 Jam / 4,5 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:30</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🗂️ Admin Perkantoran</span></td>
+            <td>40 Jam / 4 Minggu</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>14 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-center mt-4" style="font-size:0.85rem;opacity:0.6;" data-aos="fade-up">
+      <i class="fas fa-info-circle"></i> Jadwal dapat berubah sewaktu-waktu. Hubungi kami untuk konfirmasi.
+    </p>
+  </div>
+</section>
+<!-- ===================== JADWAL PELATIHAN ===================== -->
+<section id="jadwal" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Jadwal Kelas Program Pelatihan 1 Tahun Siap Kerja dan Usaha Bisnis  Tingkat UMUM / Karyawan Mulai Umur 17 s/d 40 Tahun</div>
+      <h2 class="section-title">Jadwal <span class="gradient-text">Pelatihan Komputer 2026</span></h2>
+      <p class="section-subtitle">Kelas tersedia di pagi, siang, dan malam. Pilih sesuai waktu luang Anda.</p>
+    </div>
+
+    <div class="glass-card overflow-x-auto" data-aos="fade-up" data-aos-delay="100" style="padding:0;">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th><i class="fas fa-book"></i> Program</th>
+            <th><i class="fas fa-clock"></i> Durasi</th>
+            <th><i class="fas fa-sun"></i> Pagi</th>
+            <th><i class="fas fa-cloud-sun"></i> Siang</th>
+            <th><i class="fas fa-moon"></i> Malam</th>
+            <th><i class="fas fa-calendar"></i> Mulai</th>
+            <th><i class="fas fa-check"></i> Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:600;">📋 Microsoft Office</span></td>
+            <td>2 Jam / 1 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00 dan 10:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Juli 2026</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🎨 Desain Grafis</span></td>
+            <td>50 Jam / 5 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 09:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>7 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🌐 Web Development</span></td>
+            <td>80 Jam / 8 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:00</td>
+            <td>8 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">👨‍💻 Pemrograman Dasar</span></td>
+            <td>60 Jam / 6 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 14:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>10 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🔧 Teknik Jaringan</span></td>
+            <td>70 Jam / 7 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:30</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:30</td>
+            <td>12 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">📱 Digital Marketing</span></td>
+            <td>45 Jam / 4,5 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:30</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🗂️ Admin Perkantoran</span></td>
+            <td>40 Jam / 4 Minggu</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>14 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-center mt-4" style="font-size:0.85rem;opacity:0.6;" data-aos="fade-up">
+      <i class="fas fa-info-circle"></i> Jadwal dapat berubah sewaktu-waktu. Hubungi kami untuk konfirmasi.
+    </p>
+  </div>
+</section>
+<!-- ===================== JADWAL PELATIHAN ===================== -->
+<section id="jadwal" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Jadwal Kelas Program Kuliah S1/ INFROMATIKA KOMPUTER</div>
+      <h2 class="section-title">Jadwal <span class="gradient-text">Kuliah 2026</span></h2>
+      <p class="section-subtitle">Kelas tersedia di pagi, dan malam. Pilih sesuai waktu luang Anda.</p>
+    </div>
+
+    <div class="glass-card overflow-x-auto" data-aos="fade-up" data-aos-delay="100" style="padding:0;">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th><i class="fas fa-book"></i> Program</th>
+            <th><i class="fas fa-clock"></i> Durasi</th>
+            <th><i class="fas fa-sun"></i> Pagi</th>
+            <th><i class="fas fa-moon"></i> Malam</th>
+            <th><i class="fas fa-calendar"></i> Mulai</th>
+            <th><i class="fas fa-check"></i> Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:600;">📋 Microsoft Office</span></td>
+            <td>2 Jam / 1 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00 dan 10:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Juli 2026</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🎨 Desain Grafis</span></td>
+            <td>50 Jam / 5 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 09:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>7 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🌐 Web Development</span></td>
+            <td>80 Jam / 8 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:00</td>
+            <td>8 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">👨‍💻 Pemrograman Dasar</span></td>
+            <td>60 Jam / 6 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:00</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 14:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>10 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🔧 Teknik Jaringan</span></td>
+            <td>70 Jam / 7 Minggu</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 08:30</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 19:30</td>
+            <td>12 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">📱 Digital Marketing</span></td>
+            <td>45 Jam / 4,5 Minggu</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:30</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 18:30</td>
+            <td>13 Januari 2025</td>
+            <td><span class="badge-available">Tersedia</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🗂️ Admin Perkantoran</span></td>
+            <td>40 Jam / 4 Minggu</td>
+            <td style="color:#EF4444;"><i class="fas fa-times-circle"></i> Penuh</td>
+            <td style="color:#10B981;"><i class="fas fa-check-circle"></i> 13:00</td>
+            <td style="color:var(--border);"><i class="fas fa-minus-circle"></i> —</td>
+            <td>14 Januari 2025</td>
+            <td><span class="badge-full">1 Sesi Penuh</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-center mt-4" style="font-size:0.85rem;opacity:0.6;" data-aos="fade-up">
+      <i class="fas fa-info-circle"></i> Jadwal dapat berubah sewaktu-waktu. Hubungi kami untuk konfirmasi.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== INSTRUKTUR ===================== -->
+<section id="instruktur">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Tim Pengajar</div>
+      <h2 class="section-title">Instruktur <span class="gradient-text">Berpengalaman</span></h2>
+      <p class="section-subtitle">Dibimbing oleh instruktur profesional bersertifikat internasional dengan jam terbang tinggi di industri.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Instruktur 1 -->
+      <div class="instructor-card reveal" data-aos="fade-up" data-aos-delay="0">
+        <div class="instructor-avatar" style="background:linear-gradient(135deg,#6C63FF,#8b5cf6);">AR</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">Ahmad Rizki, S.Kom</h3>
+        <p style="font-size:0.82rem;color:var(--primary);font-weight:600;margin-bottom:0.75rem;">Web Developer & Programmer</p>
+        <p style="font-size:0.8rem;opacity:0.65;line-height:1.6;margin-bottom:1rem;">8 tahun pengalaman di industri IT. Spesialis React, Node.js, dan Laravel.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+          <span style="background:rgba(108,99,255,0.15);color:var(--primary);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">React</span>
+          <span style="background:rgba(108,99,255,0.15);color:var(--primary);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Laravel</span>
+          <span style="background:rgba(108,99,255,0.15);color:var(--primary);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">AWS</span>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.78rem;opacity:0.6;">
+          <i class="fas fa-certificate" style="color:var(--accent);"></i> Oracle Certified Professional
+        </div>
+      </div>
+
+      <!-- Instruktur 2 -->
+      <div class="instructor-card reveal" data-aos="fade-up" data-aos-delay="100">
+        <div class="instructor-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">SD</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">Sari Dewi, S.Ds</h3>
+        <p style="font-size:0.82rem;color:var(--accent);font-weight:600;margin-bottom:0.75rem;">Graphic & UI/UX Designer</p>
+        <p style="font-size:0.8rem;opacity:0.65;line-height:1.6;margin-bottom:1rem;">6 tahun sebagai desainer profesional. Pernah bekerja di agensi kreatif Jakarta.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+          <span style="background:rgba(245,158,11,0.15);color:var(--accent);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Photoshop</span>
+          <span style="background:rgba(245,158,11,0.15);color:var(--accent);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Figma</span>
+          <span style="background:rgba(245,158,11,0.15);color:var(--accent);border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Ai</span>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.78rem;opacity:0.6;">
+          <i class="fas fa-certificate" style="color:var(--accent);"></i> Adobe Certified Expert
+        </div>
+      </div>
+
+      <!-- Instruktur 3 -->
+      <div class="instructor-card reveal" data-aos="fade-up" data-aos-delay="200">
+        <div class="instructor-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6);">BH</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">Budi Hartono, M.T.</h3>
+        <p style="font-size:0.82rem;color:#10b981;font-weight:600;margin-bottom:0.75rem;">Network Engineer</p>
+        <p style="font-size:0.8rem;opacity:0.65;line-height:1.6;margin-bottom:1rem;">10 tahun di bidang jaringan komputer. Mantan engineer di perusahaan telekomunikasi nasional.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+          <span style="background:rgba(16,185,129,0.15);color:#10b981;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Cisco</span>
+          <span style="background:rgba(16,185,129,0.15);color:#10b981;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">MikroTik</span>
+          <span style="background:rgba(16,185,129,0.15);color:#10b981;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Linux</span>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.78rem;opacity:0.6;">
+          <i class="fas fa-certificate" style="color:var(--accent);"></i> CCNA & MTCNA Certified
+        </div>
+      </div>
+
+      <!-- Instruktur 4 -->
+      <div class="instructor-card reveal" data-aos="fade-up" data-aos-delay="300">
+        <div class="instructor-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">NF</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;">Nanda Fitri, S.E.</h3>
+        <p style="font-size:0.82rem;color:#8b5cf6;font-weight:600;margin-bottom:0.75rem;">Digital Marketing Specialist</p>
+        <p style="font-size:0.8rem;opacity:0.65;line-height:1.6;margin-bottom:1rem;">5 tahun mengelola kampanye digital untuk brand ternama. ROI specialist.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+          <span style="background:rgba(139,92,246,0.15);color:#8b5cf6;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Google Ads</span>
+          <span style="background:rgba(139,92,246,0.15);color:#8b5cf6;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">SEO</span>
+          <span style="background:rgba(139,92,246,0.15);color:#8b5cf6;border-radius:50px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600;">Meta Ads</span>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.78rem;opacity:0.6;">
+          <i class="fas fa-certificate" style="color:var(--accent);"></i> Google Digital Garage
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASILITAS ===================== -->
+<section id="fasilitas" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Fasilitas Kami</div>
+      <h2 class="section-title">Belajar dengan <span class="gradient-text">Fasilitas Modern</span></h2>
+      <p class="section-subtitle">Kami menyediakan lingkungan belajar yang nyaman dan lengkap untuk mendukung proses pembelajaran maksimal.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="facility-icon-wrap">💻</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Lab Komputer</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">30 unit komputer Core i7 terbaru dengan layar LED 22" dan spesifikasi tinggi.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="facility-icon-wrap">🏫</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Ruang Belajar AC</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Ruangan ber-AC, bersih, dan nyaman dengan kapasitas 15-30 orang per kelas.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="facility-icon-wrap">📶</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Internet Wi-Fi</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Internet fiber optik 100 Mbps, gratis untuk semua peserta selama kursus.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="facility-icon-wrap">📜</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Sertifikat Resmi</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Sertifikat berlambang Diknas yang diakui di seluruh Indonesia dan industri.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="facility-icon-wrap">📚</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Modul Lengkap</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Modul belajar cetak dan digital tersedia, dapat dibawa pulang peserta.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="facility-icon-wrap">🅿️</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Area Parkir</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Parkir luas dan aman untuk motor dan mobil, tersedia 24 jam.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="facility-icon-wrap">☕</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Kantin & Pantry</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Area istirahat dengan kantin dan pantry tersedia untuk peserta kursus.</p>
+      </div>
+      <div class="facility-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="facility-icon-wrap">🎓</div>
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Konsultasi Karir</h3>
+        <p style="font-size:0.82rem;opacity:0.7;line-height:1.6;">Layanan bimbingan karir dan penyaluran kerja bagi alumni terbaik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERI ===================== -->
+<section id="galeri">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Dokumentasi</div>
+      <h2 class="section-title">Galeri <span class="gradient-text">Kegiatan Kami</span></h2>
+      <p class="section-subtitle">Sekilas momen berharga dari kegiatan belajar, wisuda, dan seminar di LKPKom BOSNIALine.</p>
+    </div>
+
+    <!-- Video Section -->
+    <div class="glass-card mb-8 text-center" data-aos="fade-up" style="padding:2rem;">
+      <div style="background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(59,130,246,0.2));border-radius:16px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed rgba(108,99,255,0.3);">
+        <div style="width:70px;height:70px;background:linear-gradient(135deg,#6C63FF,#3B82F6);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;cursor:pointer;box-shadow:0 0 0 15px rgba(108,99,255,0.1),0 0 0 30px rgba(108,99,255,0.05);">
+          <i class="fas fa-play" style="color:white;font-size:1.5rem;margin-left:3px;"></i>
+        </div>
+        <h4 style="font-weight:700;margin-bottom:0.5rem;">Video Profil LKPKom BOSNIALine Center</h4>
+        <p style="font-size:0.85rem;opacity:0.6;">Klik untuk menonton video profil dan suasana belajar kami</p>
+      </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- Gallery Items -->
+      <div class="gallery-item" data-title="Kelas Web Development" data-aos="zoom-in" data-aos-delay="0">
+        <div class="grad-img" style="background:linear-gradient(135deg,#6C63FF,#3B82F6);border-radius:16px;width:100%;height:100%;min-height:160px;">💻</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Kelas Web Dev</span></div>
+      </div>
+      <div class="gallery-item" data-title="Wisuda Alumni" data-aos="zoom-in" data-aos-delay="50">
+        <div class="grad-img" style="background:linear-gradient(135deg,#f59e0b,#ef4444);border-radius:16px;width:100%;height:100%;min-height:160px;">🎓</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Wisuda Alumni</span></div>
+      </div>
+      <div class="gallery-item" data-title="Lab Komputer" data-aos="zoom-in" data-aos-delay="100">
+        <div class="grad-img" style="background:linear-gradient(135deg,#10b981,#3b82f6);border-radius:16px;width:100%;height:100%;min-height:160px;">🖥️</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Lab Komputer</span></div>
+      </div>
+      <div class="gallery-item" data-title="Seminar Teknologi" data-aos="zoom-in" data-aos-delay="150">
+        <div class="grad-img" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);border-radius:16px;width:100%;height:100%;min-height:160px;">🎤</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Seminar Teknologi</span></div>
+      </div>
+      <div class="gallery-item" data-title="Kelas Desain Grafis" data-aos="zoom-in" data-aos-delay="0">
+        <div class="grad-img" style="background:linear-gradient(135deg,#f43f5e,#f59e0b);border-radius:16px;width:100%;height:100%;min-height:160px;">🎨</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Desain Grafis</span></div>
+      </div>
+      <div class="gallery-item" data-title="Praktik Jaringan" data-aos="zoom-in" data-aos-delay="50">
+        <div class="grad-img" style="background:linear-gradient(135deg,#06b6d4,#6C63FF);border-radius:16px;width:100%;height:100%;min-height:160px;">🔌</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Praktik Jaringan</span></div>
+      </div>
+      <div class="gallery-item" data-title="Presentasi Proyek" data-aos="zoom-in" data-aos-delay="100">
+        <div class="grad-img" style="background:linear-gradient(135deg,#14b8a6,#84cc16);border-radius:16px;width:100%;height:100%;min-height:160px;">📊</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Presentasi Proyek</span></div>
+      </div>
+      <div class="gallery-item" data-title="Ruang Kelas" data-aos="zoom-in" data-aos-delay="150">
+        <div class="grad-img" style="background:linear-gradient(135deg,#a855f7,#3b82f6);border-radius:16px;width:100%;height:100%;min-height:160px;">🏫</div>
+        <div class="gallery-overlay"><span style="color:white;font-size:0.8rem;font-weight:600;">Ruang Kelas Modern</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONI ===================== -->
+<section id="testimoni" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Testimoni Alumni</div>
+      <h2 class="section-title">Kata Mereka yang <span class="gradient-text">Sudah Berhasil</span></h2>
+      <p class="section-subtitle">Ribuan alumni telah membuktikan kualitas pendidikan LKPKom BOSNIALine dan berhasil meraih karir impian mereka.</p>
+    </div>
+
+    <div class="testimonial-slider max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+      <div class="testimonial-track" id="testimonial-track">
+
+        <!-- Testimoni 1 -->
+        <div class="testimonial-card">
+          <div class="stars mb-4">⭐⭐⭐⭐⭐</div>
+          <p style="font-size:1rem;line-height:1.8;opacity:0.85;margin-bottom:1.5rem;font-style:italic;">
+            "Sebelum ikut kursus di LKPKom BOSNIALine, saya tidak tahu apa-apa soal website. Setelah 3 bulan belajar Web Development, saya langsung dapat pekerjaan sebagai Frontend Developer di startup Bandung dengan gaji yang cukup memuaskan. Instrukturnya sabar dan materi sangat up-to-date!"
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#6C63FF,#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;">RP</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Rizky Pratama</div>
+              <div style="font-size:0.8rem;opacity:0.6;">Frontend Developer — PT Teknologi Maju Nusantara</div>
+              <div style="font-size:0.75rem;color:var(--primary);">Alumni Web Development 2023</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div class="testimonial-card">
+          <div class="stars mb-4">⭐⭐⭐⭐⭐</div>
+          <p style="font-size:1rem;line-height:1.8;opacity:0.85;margin-bottom:1.5rem;font-style:italic;">
+            "Kursus Desain Grafis di LKPKom BOSNIALine benar-benar mengubah hidup saya. Dari seorang ibu rumah tangga, saya kini punya usaha desain sendiri dan menghasilkan 5-10 juta per bulan dari freelance. Fasilitas lengkap, instruktur profesional, worth it banget!"
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;">AW</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Aisyah Wulandari</div>
+              <div style="font-size:0.8rem;opacity:0.6;">Graphic Designer Freelance</div>
+              <div style="font-size:0.75rem;color:var(--accent);">Alumni Desain Grafis 2022</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div class="testimonial-card">
+          <div class="stars mb-4">⭐⭐⭐⭐⭐</div>
+          <p style="font-size:1rem;line-height:1.8;opacity:0.85;margin-bottom:1.5rem;font-style:italic;">
+            "Program TKJ di sini sangat komprehensif. Saya belajar langsung praktik setting router, konfigurasi server, dan troubleshooting jaringan. Sekarang saya bekerja sebagai Network Engineer di ISP terkemuka di kota kami. Terima kasih LKPKom BOSNIALine!"
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#10b981,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;">DM</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Dimas Maulana</div>
+              <div style="font-size:0.8rem;opacity:0.6;">Network Engineer — PT Telekomunikasi Sejahtera</div>
+              <div style="font-size:0.75rem;color:#10b981;">Alumni Teknik Jaringan 2023</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 4 -->
+        <div class="testimonial-card">
+          <div class="stars mb-4">⭐⭐⭐⭐⭐</div>
+          <p style="font-size:1rem;line-height:1.8;opacity:0.85;margin-bottom:1.5rem;font-style:italic;">
+            "Kursus Digital Marketing di LKPKom BOSNIALine membuka mata saya tentang peluang bisnis online. Dalam 3 bulan setelah selesai kursus, omset toko online saya naik 300%. Materi SEO dan Google Ads sangat praktis dan langsung bisa diaplikasikan."
+          </p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;">LP</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;">Linda Puspita</div>
+              <div style="font-size:0.8rem;opacity:0.6;">Pemilik Usaha Online — Butik Cantik Digital</div>
+              <div style="font-size:0.75rem;color:#8b5cf6;">Alumni Digital Marketing 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="slider-dots" id="slider-dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+        <div class="dot" onclick="goToSlide(3)"></div>
+      </div>
+    </div>
+
+    <!-- Success Highlight -->
+    <div class="grid sm:grid-cols-3 gap-5 mt-12">
+      <div class="glass-card text-center" data-aos="fade-up" data-aos-delay="0">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">🏆</div>
+        <div style="font-weight:800;font-size:1.4rem;color:var(--accent);">95%</div>
+        <div style="font-size:0.85rem;opacity:0.7;margin-top:0.25rem;">Alumni mendapat pekerjaan dalam 3 bulan setelah lulus</div>
+      </div>
+      <div class="glass-card text-center" data-aos="fade-up" data-aos-delay="100">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">💼</div>
+        <div style="font-weight:800;font-size:1.4rem;color:var(--primary);">200+</div>
+        <div style="font-size:0.85rem;opacity:0.7;margin-top:0.25rem;">Mitra perusahaan yang menerima alumni LKPKom BOSNIALine</div>
+      </div>
+      <div class="glass-card text-center" data-aos="fade-up" data-aos-delay="200">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">⭐</div>
+        <div style="font-weight:800;font-size:1.4rem;color:#10b981;">4.9/5</div>
+        <div style="font-size:0.85rem;opacity:0.7;margin-top:0.25rem;">Rating kepuasan peserta berdasarkan 1200+ ulasan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PENDAFTARAN ===================== -->
+<section id="daftar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Daftar Sekarang</div>
+      <h2 class="section-title">Mulai Perjalanan <span class="gradient-text">Digital Anda</span></h2>
+      <p class="section-subtitle">Isi formulir di bawah ini dan tim kami akan segera menghubungi Anda dalam 24 jam kerja.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+      <!-- Info & Biaya -->
+      <div class="lg:col-span-2" data-aos="fade-right">
+
+        <!-- Biaya Card -->
+        <div class="glass-card mb-6" style="background:linear-gradient(135deg,rgba(108,99,255,0.15),rgba(59,130,246,0.15));">
+          <h4 style="font-weight:700;font-size:1.05rem;margin-bottom:1rem;"><i class="fas fa-tags" style="color:var(--accent);"></i> Informasi Biaya</h4>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span>Microsoft Office Perkantoran</span><span style="font-weight:600;color:#10b981;">Rp 1750.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span>Desain Grafis</span><span style="font-weight:600;color:#10b981;">Rp 1750.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span>Web Development</span><span style="font-weight:600;color:#10b981;">Rp 3000.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span>Digital Marketing</span><span style="font-weight:600;color:#10b981;">Rp 1750.000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+              <span>Teknik Jaringan</span><span style="font-weight:600;color:#10b981;">Rp 1750.000</span>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:0.6rem;font-size:0.8rem;opacity:0.7;">
+              * Biaya belum termasuk modul. Cicilan tersedia.
+            </div>
+          </div>
+        </div>
+
+        <!-- Persyaratan -->
+        <div class="glass-card">
+          <h4 style="font-weight:700;font-size:1.05rem;margin-bottom:1rem;"><i class="fas fa-list-check" style="color:var(--primary);"></i> Persyaratan Peserta</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.65rem;">
+            <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;">
+              <i class="fas fa-check-circle" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+              Minimal Tingkat SD/SMP/SMA/SMK / Umum Mulai Umur 11 s.d 40 Tahun 
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;">
+              <i class="fas fa-check-circle" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+              Fotokopi KTP / Kartu Keluarga
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;">
+              <i class="fas fa-check-circle" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+              Pas foto 3×4 (2 lembar)
+            </li> 
+            <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;">
+              <i class="fas fa-check-circle" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+              Fotokopi Ijazah Terkahir & Akte Lahir 
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;">
+              <i class="fas fa-check-circle" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+              Semangat belajar yang tinggi!!!
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:col-span-3" data-aos="fade-left" data-aos-delay="150">
+        <div class="glass-card" style="background:var(--card-bg);">
+          <h4 style="font-weight:700;font-size:1.15rem;margin-bottom:1.75rem;">📝 Formulir Pendaftaran</h4>
+          <form id="registration-form" novalidate>
+            <div class="grid sm:grid-cols-2 gap-x-4">
+              <div class="form-group">
+                <input type="text" name="nama" id="nama" class="form-control" placeholder=" " required />
+                <label for="nama" class="form-label">Nama Lengkap *</label>
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" id="email" class="form-control" placeholder=" " required />
+                <label for="email" class="form-label">Alamat Email *</label>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-x-4">
+              <div class="form-group">
+                <input type="tel" name="whatsapp" id="whatsapp" class="form-control" placeholder=" " required />
+                <label for="whatsapp" class="form-label">Nomor WhatsApp *</label>
+              </div>
+              <div class="form-group">
+                <select name="program" id="program" class="form-control" style="cursor:pointer;" required>
+                  <option value="" disabled selected></option>
+                  <option>Microsoft Office</option>
+                  <option>Admin Perkantoran</option>
+                  <option>Desain Grafis</option>
+                  <option>Pemrograman Dasar</option>
+                  <option>Web Development</option>
+                  <option>Teknik Komputer & Jaringan</option>
+                  <option>Digital Marketing</option>
+                  <option>Program Lainnya</option>
+                </select>
+                <label for="program" class="form-label" style="pointer-events:none;">Program Kursus *</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <select name="jadwal" id="jadwal" class="form-control" style="cursor:pointer;">
+                <option value="" disabled selected></option>
+                <option>Pagi (08:00 - 10:00)</option>
+                <option>Siang (10:00 - 12:00)</option>
+                <option>Sore (13:00 - 15:00)</option>
+                <option>Malam (19:00 - 21:00)</option>
+              </select>
+              <label for="jadwal" class="form-label" style="pointer-events:none;">Pilihan Jadwal</label>
+            </div>
+            <div class="form-group">
+              <textarea name="pesan" id="pesan" class="form-control" rows="3" placeholder=" " style="resize:vertical;min-height:90px;"></textarea>
+              <label for="pesan" class="form-label">Pesan / Pertanyaan (Opsional)</label>
+            </div>
+            <button type="submit" class="btn-primary w-full" style="width:100%;justify-content:center;padding:1rem;font-size:1rem;">
+              <i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+            </button>
+            <p style="text-align:center;font-size:0.78rem;opacity:0.5;margin-top:0.75rem;">
+              <i class="fas fa-lock"></i> Data Anda aman dan tidak akan kami bagikan ke pihak ketiga.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BERITA & ARTIKEL ===================== -->
+<section id="berita" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Berita & Tips</div>
+      <h2 class="section-title">Artikel <span class="gradient-text">Terbaru</span></h2>
+      <p class="section-subtitle">Tips teknologi, pengumuman penting, dan info terkini seputar dunia digital.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Artikel 1 -->
+      <div class="news-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="news-img">
+          <div class="news-img-bg grad-img" style="background:linear-gradient(135deg,#6C63FF,#3B82F6);">🤖</div>
+        </div>
+        <div style="padding:1.5rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <span style="background:rgba(108,99,255,0.15);color:var(--primary);border-radius:50px;padding:0.2rem 0.7rem;font-size:0.72rem;font-weight:600;">Teknologi</span>
+            <span style="font-size:0.75rem;opacity:0.5;">15 Des 2024</span>
+          </div>
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.6rem;line-height:1.5;">
+            Tren Skill IT yang Paling Dicari Industri di Tahun 2025
+          </h3>
+          <p style="font-size:0.83rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">
+            AI, Machine Learning, Cloud Computing, dan Cybersecurity menjadi skill paling diburu perusahaan tech di 2025. Cek apakah kamu sudah siap?
+          </p>
+          <a href="#" style="color:var(--primary);font-size:0.85rem;font-weight:600;text-decoration:none;">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 2 -->
+      <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="news-img">
+          <div class="news-img-bg grad-img" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">🎯</div>
+        </div>
+        <div style="padding:1.5rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <span style="background:rgba(245,158,11,0.15);color:var(--accent);border-radius:50px;padding:0.2rem 0.7rem;font-size:0.72rem;font-weight:600;">Tips Belajar</span>
+            <span style="font-size:0.75rem;opacity:0.5;">10 Des 2024</span>
+          </div>
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.6rem;line-height:1.5;">
+            5 Tips Efektif Belajar Coding untuk Pemula dari Nol
+          </h3>
+          <p style="font-size:0.83rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">
+            Banyak yang menyerah saat belajar coding karena salah pendekatan. Ikuti 5 tips jitu ini agar perjalanan belajarmu lebih menyenangkan dan efektif.
+          </p>
+          <a href="#" style="color:var(--accent);font-size:0.85rem;font-weight:600;text-decoration:none;">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 3 -->
+      <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="news-img">
+          <div class="news-img-bg grad-img" style="background:linear-gradient(135deg,#10b981,#3b82f6);">📢</div>
+        </div>
+        <div style="padding:1.5rem;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <span style="background:rgba(16,185,129,0.15);color:#10b981;border-radius:50px;padding:0.2rem 0.7rem;font-size:0.72rem;font-weight:600;">Pengumuman</span>
+            <span style="font-size:0.75rem;opacity:0.5;">5 Des 2024</span>
+          </div>
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.6rem;line-height:1.5;">
+            Pendaftaran Batch Januari 2027 Resmi Dibuka!
+          </h3>
+          <p style="font-size:0.83rem;opacity:0.7;line-height:1.6;margin-bottom:1rem;">
+            LKPKom BOSNIALine dengan bangga mengumumkan pembukaan pendaftaran batch Januari 2027. Early bird discount 10% untuk 50 pendaftar pertama!
+          </p>
+          <a href="#daftar" style="color:#10b981;font-size:0.85rem;font-weight:600;text-decoration:none;">Daftar Sekarang →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">FAQ</div>
+      <h2 class="section-title">Pertanyaan yang <span class="gradient-text">Sering Ditanyakan</span></h2>
+      <p class="section-subtitle">Temukan jawaban untuk pertanyaan-pertanyaan umum seputar kursus di LKPKom BOSNIALine.</p>
+    </div>
+
+    <div data-aos="fade-up" data-aos-delay="100">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Bagaimana cara mendaftar di LKPKom BOSNIALine?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Pendaftaran bisa dilakukan secara online melalui formulir di website ini, atau datang langsung ke kantor kami. Setelah mendaftar, tim kami akan menghubungi Anda dalam 24 jam untuk konfirmasi jadwal dan informasi pembayaran.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apa saja metode pembayaran yang tersedia?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Kami menerima pembayaran tunai, transfer bank (BRI, BCA, Mandiri, BNI), dompet digital (GoPay, OVO, Dana, ShopeePay), dan kartu kredit. Tersedia juga cicilan 0% untuk pembayaran via kartu kredit tertentu.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apakah ada biaya pendaftaran terpisah?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Tidak ada biaya pendaftaran. Biaya yang dibayarkan hanya biaya kursus sesuai program yang dipilih. Modul dapat dibeli terpisah seharga Rp 50.000 - Rp 100.000, atau tersedia versi digital gratis.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Berapa lama durasi kursus dan berapa kali pertemuan per minggu?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Durasi kursus bervariasi: 3-8 minggu tergantung program. Pertemuan dilaksanakan 3x per minggu (Senin, Rabu, Jumat atau Selasa, Kamis, Sabtu) dengan durasi 2 jam per pertemuan. Tersedia program intensif 2 minggu untuk beberapa program tertentu.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apakah sertifikat yang diberikan diakui secara resmi?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Ya! Sertifikat LKPKom BOSNIALine dikeluarkan atas nama lembaga yang terdaftar di Dinas Pendidikan (Diknas  dan DPMPTSP) dan diakui di seluruh Indonesia. Sertifikat ini dapat dilampirkan di lamaran kerja dan portofolio profesional Anda.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apakah bisa mengulang kelas jika tidak hadir atau belum paham?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Ya! Kami memiliki kebijakan izin tidak hadir maksimal 30%. Peserta yang tidak hadir dapat mengikuti sesi susulan di kelas lain yang ada. Selain itu, tersedia rekaman materi dan sesi konsultasi dengan instruktur di luar jam kelas.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apakah LKPKom BOSNIALine membantu penyaluran kerja setelah lulus?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Kami memiliki program Career Center yang membantu alumni terbaik dalam penyaluran kerja. Kami bekerja sama dengan 200+ perusahaan mitra. Layanan ini meliputi pembuatan CV, simulasi interview, dan rekomendasi ke perusahaan mitra.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Apakah program kursus cocok untuk pemula yang belum pernah menggunakan komputer?
+          <span class="faq-icon"><i class="fas fa-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Tentu saja! Semua program kami dirancang mulai dari level dasar. Instruktur kami sangat sabar dan berpengalaman dalam mengajar peserta dari berbagai latar belakang. Tidak perlu khawatir jika Anda benar-benar pemula.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KONTAK ===================== -->
+<section id="kontak" style="background:var(--section-alt);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">Hubungi Kami</div>
+      <h2 class="section-title">Ada Pertanyaan? <span class="gradient-text">Kami Siap Membantu</span></h2>
+      <p class="section-subtitle">Tim kami siap membantu Anda setiap hari Senin–Sabtu, pukul 08:00–21:00 WIB.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+
+      <!-- Contact Info -->
+      <div data-aos="fade-right">
+        <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;">
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.2rem;">Alamat Kantor</div>
+              <div style="font-size:0.85rem;opacity:0.7;line-height:1.6;">Jl.H.Jelan Kp.Babakan Nangoh Cibitung Desa.Cibitung Tengah ,<br/>Kec. Tenjolaya, Kota Bogor</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.2rem;">WhatsApp (Aktif 08:00–21:00)</div>
+              <a href="https://wa.me/6285716444966" style="font-size:0.85rem;color:var(--primary);font-weight:600;text-decoration:none;">+62 857-1644-4966/a>
+              <div style="font-size:0.78rem;opacity:0.5;margin-top:0.15rem;">Fast Response — biasanya membalas dalam 5 menit</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.2rem;">Email</div>
+              <a href="mailto:info@digiskillcenter.id" style="font-size:0.85rem;color:var(--primary);font-weight:600;text-decoration:none;">kursuskomputerbosnialine@gmail.com</a>
+              <div style="font-size:0.78rem;opacity:0.5;margin-top:0.15rem;">Balasan dalam 1x24 jam kerja</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.2rem;">Jam Operasional</div>
+              <div style="font-size:0.85rem;opacity:0.7;">Selasa – Minggu: 08:00 – 15:00 WIB</div>
+              <div style="font-size:0.85rem;opacity:0.7;">Senin Libur: Tutup</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div>
+          <h4 style="font-weight:700;font-size:0.95rem;margin-bottom:1rem;">Ikuti Kami di Media Sosial</h4>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="#" class="social-link instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link tiktok" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-link twitter" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://wa.me/6285716444966" class="social-link whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maps -->
+      <div data-aos="fade-left" data-aos-delay="150">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <div>
+            <p style="font-weight:700;font-size:1rem;">Peta Lokasi</p>
+            <p style="font-size:0.85rem;opacity:0.6;">LKPKom BOSNIALinme — Kota Bogor Kec.Tenjolaya</p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener"
+              style="display:inline-block;margin-top:0.75rem;background:linear-gradient(135deg,#6C63FF,#3B82F6);color:white;padding:0.5rem 1.25rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;">
+              <i class="fas fa-directions"></i> Petunjuk Arah
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Contact Boxes -->
+        <div class="grid grid-cols-2 gap-4 mt-6">
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya%20tentang%20kursus" target="_blank"
+            class="glass-card text-center" style="text-decoration:none;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">💬</div>
+            <div style="font-weight:700;font-size:0.88rem;color:var(--text);">Chat WhatsApp</div>
+            <div style="font-size:0.75rem;opacity:0.6;margin-top:0.25rem;">Respon cepat</div>
+          </a>
+          <a href="tel:+6281234567890"
+            class="glass-card text-center" style="text-decoration:none;padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📞</div>
+            <div style="font-weight:700;font-size:0.88rem;color:var(--text);">Telepon</div>
+            <div style="font-size:0.75rem;opacity:0.6;margin-top:0.25rem;">08:00–15:00</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand -->
+      <div>
+        <div style="font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#6C63FF,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem;">⚡ LKPKom BOSNIALine</div>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;line-height:1.7;">Lembaga Kursus Komputer terpercaya sejak 2015. Membantu ribuan peserta meraih karir digital impian.</p>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">
+          <i class="fas fa-shield-alt" style="color:#6C63FF;"></i> No. Izin: 421/219/00004/DPMPTSP  NPSN : K9997209
+        </div>
+        <div class="flex gap-3 mt-4">
+          <a href="#" class="social-link instagram" style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link facebook" style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link youtube" style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link tiktok" style="border-color:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 style="color:white;font-weight:700;font-size:0.95rem;margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);">Navigasi Cepat</h4>
+        <a href="#beranda" class="footer-link">🏠 Beranda</a>
+        <a href="#tentang" class="footer-link">ℹ️ Tentang Kami</a>
+        <a href="#jadwal" class="footer-link">🗓️ Jadwal Pelatihan</a>
+        <a href="#instruktur" class="footer-link">👨‍🏫 Tim Instruktur</a>
+        <a href="#galeri" class="footer-link">🖼️ Galeri Kegiatan</a>
+        <a href="#faq" class="footer-link">❓ FAQ</a>
+        <a href="#kontak" class="footer-link">📍 Kontak</a>
+      </div>
+
+      <!-- Programs -->
+      <div>
+        <h4 style="color:white;font-weight:700;font-size:0.95rem;margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);">Program Unggulan</h4>
+        <a href="#program" class="footer-link">📋 Microsoft Office</a>
+        <a href="#program" class="footer-link">🎨 Desain Grafis</a>
+        <a href="#program" class="footer-link">🌐 Web Development</a>
+        <a href="#program" class="footer-link">👨‍💻 Pemrograman</a>
+        <a href="#program" class="footer-link">🔧 Teknik Jaringan</a>
+        <a href="#program" class="footer-link">📱 Digital Marketing</a>
+        <a href="#program" class="footer-link">🗂️ Admin Perkantoran</a>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 style="color:white;font-weight:700;font-size:0.95rem;margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);">Info Kontak</h4>
+        <div style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.7;">
+          <p style="margin-bottom:0.5rem;"><i class="fas fa-map-marker-alt" style="color:#6C63FF;width:18px;"></i> Jl.H.Jelan Kp.Babakan Nangoh Desa.Cibitung Tengah Kec.Tenjolaya kab.bogor</p>
+          <p style="margin-bottom:0.5rem;"><i class="fab fa-whatsapp" style="color:#25D366;width:18px;"></i> +62 857-1644-4966</p>
+          <p style="margin-bottom:0.5rem;"><i class="fas fa-envelope" style="color:#3B82F6;width:18px;"></i> kursuskomputerbosnialine@gmail.com</p>
+          <p style="margin-bottom:1rem;"><i class="fas fa-clock" style="color:#F59E0B;width:18px;"></i> Selasa–Minggu 08:00–15:00</p>
+        </div>
+        <a href="#daftar" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:0.88rem;">
+          <i class="fas fa-rocket"></i> Daftar Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:3rem;padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <p style="color:rgba(255,255,255,0.35);font-size:0.8rem;">
+        © 2025 <span style="color:#6C63FF;font-weight:600;">LKPKom BOSNIALine</span>. Hak Cipta Dilindungi. Belajar. Berkembang. Berprestasi.
+      </p>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#" style="color:rgba(255,255,255,0.35);font-size:0.78rem;text-decoration:none;transition:color 0.3s;">Kebijakan Privasi</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);font-size:0.78rem;text-decoration:none;transition:color 0.3s;">Syarat & Ketentuan</a>
+        <a href="#" style="color:rgba(255,255,255,0.35);font-size:0.78rem;text-decoration:none;transition:color 0.3s;">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
